@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta content="#f7f8fa" name="theme-color"/>
+<meta content="Zahid Shekh interactive mind-map CV: Mathematics, educational product design, two research papers, two education articles, VR and learning apps." name="description"/>
+<title>Zahid Shekh | Interactive CV</title>
+<style>
+:root{--ink:#172431;--ink-2:#344353;--muted:#748090;--line:#dce2e7;--paper:#f8f9f8;--white:#fff;--accent:#14756c;--accent-soft:#e8f5f1;--warm:#f1ecdc;--shadow:0 9px 0 rgba(23,36,49,.055),0 18px 35px rgba(23,36,49,.035)}
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:Inter,"Avenir Next","Segoe UI",Arial,sans-serif;-webkit-font-smoothing:antialiased}
+button,input{font:inherit}
+button,a{-webkit-tap-highlight-color:transparent}
+button{cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:3px solid #24a99a;outline-offset:4px}
+[hidden]{display:none!important}
+.page-shell{min-height:100vh;position:relative;overflow:hidden}
+.page-shell::before{content:"";position:absolute;inset:0 0 auto;height:850px;pointer-events:none;background:radial-gradient(ellipse 540px 380px at 10% 50%,rgba(220,235,231,.25),transparent 75%),radial-gradient(ellipse 650px 420px at 88% 38%,rgba(225,233,240,.25),transparent 75%)}
+.skip-link{position:absolute;left:18px;top:-100px;padding:12px 18px;background:#fff;z-index:100;border:2px solid var(--ink);border-radius:10px}
+.skip-link:focus{top:15px}
+.site-header{position:relative;z-index:2;max-width:1472px;padding:24px 40px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid #e5e8eb}
+.brand{display:inline-flex;align-items:center;gap:12px;text-decoration:none}
+.brand-mark{background:var(--ink);width:45px;height:45px;border-radius:14px;display:flex;justify-content:center;align-items:center;color:#fff;font-size:25px;font-weight:800;letter-spacing:-2px;transform:rotate(-5deg)}
+.brand-dot{color:#83d7bb}
+.brand-copy{display:grid;gap:2px}.brand-copy strong{font-size:14px;letter-spacing:.13em}.brand-copy small{font-size:9px;letter-spacing:.23em;color:var(--muted);font-weight:800}
+.site-nav{display:flex;align-items:center;gap:30px}.nav-link{text-decoration:none;color:var(--ink-2);font-size:13px;font-weight:700;transition:color .2s}.nav-link:hover{color:var(--accent)}.nav-divider{height:22px;width:1px;background:var(--line)}.nav-note{font-size:12px;font-weight:700;color:var(--muted);display:inline-flex;gap:8px;align-items:center}.status-dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#61b29e;box-shadow:0 0 0 4px #e3f3ee}
+.intro{position:relative;text-align:center;padding:55px 24px 36px}.eyebrow{display:inline-flex;gap:10px;align-items:center;color:var(--accent);font-size:10px;letter-spacing:.24em;font-weight:850}.eyebrow-line{width:18px;height:1px;background:var(--accent)}.intro h1{margin:15px 0 12px;font-size:clamp(37px,4.9vw,62px);line-height:1.08;letter-spacing:-.058em;font-weight:750}.intro h1 em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em;color:var(--accent)}.intro p{color:#667483;margin:0 auto;line-height:1.65;max-width:660px;font-size:14px}
+.map-section,.pathways{position:relative;max-width:1472px;margin:0 auto;padding:0 28px}
+.section-bar{display:flex;justify-content:space-between;align-items:center;gap:20px;padding:13px 12px 12px}.section-heading{display:flex;gap:13px;align-items:baseline}.section-index{color:var(--accent);font-size:12px;font-weight:900;letter-spacing:.07em}.section-heading h2{font-size:17px;font-weight:750;letter-spacing:-.04em;margin:0}.map-instruction,.pathway-subtitle{font-size:12px;color:var(--muted);font-weight:600}.instruction-icon{display:inline-flex;align-items:center;justify-content:center;border:1px solid #ced8d5;border-radius:50%;width:23px;height:23px;margin-right:5px;color:var(--accent);font-size:13px}
+.desktop-map{position:relative;aspect-ratio:1600/900;width:100%;overflow:hidden;border:1px solid #e8eae9;border-radius:22px;background:radial-gradient(circle,#d9dedf 1px,transparent 1px) 0 0 / 21px 21px,linear-gradient(136deg,#fff 0%,#fbfcfb 45%,#f8fbf9 100%);isolation:isolate}
+.desktop-map::after{content:"";z-index:0;position:absolute;pointer-events:none;left:31%;top:31%;width:38%;height:36%;background:radial-gradient(ellipse,rgba(221,237,233,.32),transparent 68%)}
+.connectors{position:absolute;inset:0;width:100%;height:100%;z-index:1;overflow:visible}.connector{stroke:#99a7ae;stroke-width:3.4;fill:none;stroke-linecap:round;transition:stroke .25s ease,stroke-width .25s ease,opacity .25s ease}.connector.is-lit{stroke:var(--accent);stroke-width:5}.connector.is-muted{opacity:.25}
+.map-node{--node-border:var(--ink);position:absolute;z-index:2;left:var(--x);top:var(--y);width:var(--w);height:var(--h);transform:translate(-50%,-50%);border:2px solid var(--node-border);background:var(--white);color:var(--ink);border-radius:50%;box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;text-decoration:none;padding:1%;transition:background .25s,color .25s,border-color .25s,box-shadow .25s,scale .25s,opacity .25s;white-space:nowrap}
+.map-node:hover,.map-node:focus-visible{border-color:var(--accent);box-shadow:0 8px 0 rgba(20,117,108,.12),0 20px 40px rgba(20,117,108,.09);scale:1.045;z-index:4}.map-node.is-muted{opacity:.38}.map-node.is-active{border-color:var(--accent);background:var(--accent-soft)}
+.node-center{font-size:clamp(20px,3vw,43px);font-weight:850;letter-spacing:-.07em;border-width:2.4px;z-index:3}.node-center:hover{scale:1.02}.center-period{color:var(--accent)}.center-halo{position:absolute;border:1px dashed rgba(20,117,108,.24);border-radius:50%;inset:-16px;pointer-events:none}
+.node-branch{font-size:clamp(14px,2vw,30px);line-height:1.1;letter-spacing:-.045em;font-weight:600}.node-education{font-size:clamp(12px,1.75vw,27px)}
+.node-leaf{font-size:clamp(13px,1.6vw,24px);line-height:1.2;font-weight:590;letter-spacing:-.035em}.node-leaf .leaf-description{font-size:clamp(8px,.78vw,12px);margin-top:7px;color:#667781;font-weight:700;letter-spacing:.015em}.node-super .leaf-title{font-size:clamp(15px,1.95vw,30px);line-height:1.08;font-weight:650}.leaf-arrow{position:absolute;right:12%;top:23%;font-size:clamp(10px,1.3vw,20px);color:#6e8b86;opacity:.7;transition:transform .2s}.map-node:hover .leaf-arrow{transform:translate(3px,-3px);opacity:1;color:var(--accent)}.node-paper-one,.node-paper-two{font-size:clamp(10px,1.58vw,24px)}
+.map-axis-label{position:absolute;left:2.4%;bottom:3%;font-size:clamp(8px,.7vw,10px);color:#96a2a7;font-weight:850;letter-spacing:.18em}.map-axis-label span{color:var(--accent);font-size:15px;padding:0 5px}
+.map-caption{display:flex;gap:9px;align-items:center;color:#879299;font-size:11px;padding:13px 10px 20px}.caption-marker{width:7px;height:7px;background:var(--accent);border-radius:50%;flex:none}.caption-end{margin-left:auto}
+.mobile-map{display:none}
+.pathways{margin-top:6px}.pathway-panel{display:grid;grid-template-columns:185px 1fr;position:relative;min-height:260px;border-radius:18px;overflow:hidden;border:1px solid #dfe6e5;background:#e9f1ee}.pathway-panel-aside{padding:29px 25px;display:flex;gap:11px;flex-direction:column;background:#e2eeea;color:var(--accent);font-size:10px;font-weight:900;letter-spacing:.17em;border-right:1px solid #d3e5dd}.aside-icon{font-size:40px;line-height:1}.pathway-indicator{margin-top:auto;display:flex;align-items:center;gap:5px}.indicator-line{width:47px;height:2px;background:var(--accent)}.indicator-dot{width:7px;height:7px;border-radius:50%;background:var(--accent)}.pathway-panels{padding:38px 45px 38px}.path-detail{max-width:850px;animation:reveal .28s ease}.detail-kicker{color:var(--accent);font-size:10px;font-weight:850;letter-spacing:.16em}.path-detail h3{font-size:clamp(25px,3vw,39px);letter-spacing:-.055em;margin:10px 0 9px}.path-detail p{font-size:13px;color:#536970;line-height:1.8;max-width:650px;margin:0 0 20px}.quick-domain-buttons,.detail-actions{display:flex;flex-wrap:wrap;gap:10px}.quick-domain-buttons button{border:1px solid #bbd5cc;background:#f7faf8;border-radius:30px;padding:10px 16px;color:#235e55;font-size:12px;font-weight:800;transition:background .2s,transform .2s}.quick-domain-buttons button:hover{background:#fff;transform:translateY(-2px)}.quick-domain-buttons span{margin-left:9px}.detail-action{display:inline-flex;align-items:center;gap:24px;padding:12px 17px;border:1px solid var(--accent);background:var(--accent);color:#fff;border-radius:11px;text-decoration:none;font-size:12px;font-weight:850;transition:transform .2s,background .2s}.detail-action:hover{transform:translateY(-2px);background:#0b5c52}.detail-action--secondary{background:transparent;color:var(--accent)}.detail-action--secondary:hover{background:#fff}.panel-corner{position:absolute;right:22px;bottom:18px;font-size:10px;font-weight:850;color:#a3b9b1;letter-spacing:.12em}
+.site-footer{position:relative;max-width:1472px;margin:75px auto 0;padding:24px 40px 32px;border-top:1px solid #e1e6e6;display:flex;justify-content:space-between;align-items:center;gap:15px;font-size:12px;color:#889299}.site-footer strong{color:var(--ink);margin-right:5px}.site-footer a{font-weight:800;text-decoration:none;color:var(--accent)}.site-footer a span{margin-left:6px}
+@keyframes reveal{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+/* Accessible, optional playable maths exercise */
+
+@media(max-width:1100px){.desktop-map{display:none}.mobile-map{display:block;border:1px solid #e2e8e7;background:radial-gradient(circle,#d9dedf 1px,transparent 1px) 0 0/21px 21px,#fff;padding:30px 24px 26px;border-radius:20px}.mobile-root{width:max-content;max-width:100%;min-width:230px;display:flex;align-items:center;gap:14px;border:2px solid var(--ink);border-radius:45px;padding:10px 24px 10px 10px;margin:0 auto 35px;background:#fff;position:relative;box-shadow:0 6px 0 rgba(23,36,49,.07)}.mobile-root::after{content:"";position:absolute;left:50%;top:100%;height:36px;border-left:2px solid #a4b4b1}.mobile-root-icon{display:grid;place-items:center;border-radius:50%;background:var(--ink);color:#fff;width:45px;height:45px;font-size:22px;font-weight:800}.mobile-root strong{display:block;font-size:21px;letter-spacing:-.05em}.mobile-root small{display:block;color:#78858a;font-size:11px;margin-top:2px}.branch-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}.branch-card{position:relative;border:1px solid #dce3e2;border-radius:17px;background:#fff;padding:22px;box-shadow:0 7px 0 rgba(23,36,49,.035)}.branch-card::before{content:"";position:absolute;width:4px;height:31px;top:-16px;left:30px;background:#a6bcb4;border-radius:5px;z-index:-1}.branch-card-header{display:flex;gap:12px;align-items:center}.card-number{font-size:10px;color:var(--accent);font-weight:900;letter-spacing:.12em}.branch-card h3{font-size:24px;letter-spacing:-.05em;margin:0;flex:1}.card-symbol{border:1px solid #d4e7df;background:#eff8f2;color:var(--accent);width:30px;height:30px;display:grid;place-items:center;border-radius:50%}.branch-card>p{min-height:38px;color:#7b8991;line-height:1.6;font-size:12px;margin:12px 0 21px}.resource-link{display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px;border:1px solid #dce9e3;border-radius:12px;background:#f6faf8;width:100%;padding:14px;text-decoration:none;margin-top:8px;transition:background .2s,border-color .2s}.resource-link:hover{background:#e8f4ed;border-color:#91bead}.resource-link strong,.resource-link small{display:block}.resource-link strong{font-size:13px;color:var(--ink)}.resource-link small{font-size:11px;color:#7f938a;margin-top:3px}.resource-arrow{color:var(--accent);font-size:20px}.map-axis-label{display:none}}
+@media(max-width:740px){.site-header{padding:19px 20px}.brand-mark{width:40px;height:40px}.nav-link{display:none}.nav-divider{display:none}.nav-note{font-size:10px}.intro{padding:48px 23px 34px}.intro h1{font-size:clamp(38px,10vw,55px)}.intro p{font-size:13px}.map-section,.pathways{padding:0 14px}.section-bar{padding:14px 6px}.section-heading h2{font-size:16px}.map-instruction,.pathway-subtitle{display:none}.mobile-map{padding:24px 15px}.branch-grid{grid-template-columns:1fr;gap:18px}.mobile-root{margin-bottom:30px}.branch-card{padding:19px}.branch-card h3{font-size:23px}.branch-card>p{min-height:unset;margin:10px 0 18px}.map-caption{font-size:10px;flex-wrap:wrap;line-height:1.5}.caption-end{margin-left:16px}.pathway-panel{grid-template-columns:1fr;min-height:0}.pathway-panel-aside{border-bottom:1px solid #d3e5dd;border-right:0;padding:14px 20px;display:flex;flex-direction:row;align-items:center}.aside-icon{font-size:23px}.pathway-indicator{margin:0 0 0 auto}.pathway-panels{padding:25px 22px 40px}.path-detail h3{font-size:30px}.path-detail p{font-size:13px}.panel-corner{right:20px;bottom:11px}.site-footer{padding:25px 22px 40px;margin-top:45px;flex-wrap:wrap}.site-footer span:nth-child(2){display:none}}
+@media(max-width:370px){.nav-note{display:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;transition-duration:.01ms!important}}
+
+
+/* Streamlined page: one introduction line and only the original mind map. */
+.intro{padding:50px 24px 34px}
+.intro h1{margin:0;font-size:clamp(32px,4.4vw,58px);line-height:1.15;letter-spacing:-.045em}
+.map-section{padding-bottom:46px}
+@media(max-width:740px){.intro{padding:35px 20px 26px}.intro h1{font-size:clamp(27px,7.4vw,40px)}.map-section{padding-bottom:35px}.branch-card{padding:19px}.resource-link{margin-top:17px}}
+
+/* Node descriptions: lightweight and contextual without extra page copy. */
+.bubble-tooltip{position:absolute;z-index:20;width:min(342px,32%);padding:17px 19px;background:rgba(255,255,255,.98);border:1px solid #cfe3da;border-radius:15px;box-shadow:0 16px 40px rgba(22,51,46,.15);pointer-events:none;line-height:1.45;animation:bubble-reveal .18s ease-out}
+.bubble-tooltip-title{display:block;color:var(--accent);font-size:13px;font-weight:800;letter-spacing:-.015em}
+.bubble-tooltip p{font-size:13px;line-height:1.5;margin:7px 0 0;color:#3a4b51}
+@keyframes bubble-reveal{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:translateY(0)}}
+.mobile-root small{max-width:310px;font-size:11px;line-height:1.45;font-weight:500;margin-top:5px;color:#657575}
+.branch-card>.branch-summary{min-height:0;margin:11px 0 15px;font-size:12px;line-height:1.55;color:#63747b}
+.resource-link small{line-height:1.5;max-width:40ch}
+@media(max-width:740px){.mobile-root{min-width:0;width:100%;max-width:380px}.mobile-root small{max-width:275px}.branch-card>.branch-summary{min-height:0;margin:10px 0 12px}.resource-link{margin-top:10px}}
+</style>
+<style>
+/* Updated mind map: exactly one shared radial layout on every screen. */
+.map-section{max-width:1680px;padding:0 20px 38px}
+.map-viewport{width:100%;overflow-x:auto;overflow-y:hidden;overscroll-behavior-x:contain;
+  -webkit-overflow-scrolling:touch;border-radius:22px;scrollbar-color:#b7c8c3 #edf3f1;scrollbar-width:thin}
+.desktop-map{display:block!important;min-width:1200px;width:100%;border-radius:22px;
+  background:radial-gradient(circle,#d9dedf 1px,transparent 1px) 0 0/21px 21px,
+  linear-gradient(136deg,#fff 0%,#fbfcfb 45%,#f8fbf9 100%)}
+.mobile-map{display:none!important}
+.map-node{line-height:1.13;z-index:3;}
+.node-center{font-size:clamp(30px,3vw,44px);z-index:4}
+.node-branch{font-size:clamp(19px,2vw,30px)}
+.node-education{font-size:clamp(18px,1.8vw,27px)}
+.node-leaf{font-size:clamp(18px,1.6vw,25px)}
+.node-super .leaf-title{font-size:clamp(19px,1.9vw,29px)}
+.node-new{font-size:clamp(20px,2vw,30px);font-weight:550;border-color:#1e2830}
+.node-article-two{font-size:clamp(20px,1.85vw,29px)}
+.connectors{z-index:1;pointer-events:none}
+.connector{stroke:#9ca9ab;stroke-width:3;stroke-linecap:round}
+.connector--new:not(.is-lit){stroke:#263039;stroke-width:2.8}
+.bubble-tooltip{z-index:10}
+@media (max-width:740px){
+ .intro{padding:30px 16px 27px}
+ .intro h1{font-size:clamp(27px,7vw,40px)}
+ .map-section{padding:0 10px 24px}
+ .map-viewport{border-radius:16px}
+ .desktop-map{border-radius:16px}
+ .node-leaf{font-size:19px}
+ .node-paper-one,.node-paper-two{font-size:18px}
+ .node-super .leaf-title{font-size:21px}
+ .node-education{font-size:20px}
+ .node-branch{font-size:21px}
+ .node-center{font-size:32px}
+}
+</style><style>
+/* Explore-on-click design. All old outbound arrow glyphs removed. */
+.leaf-arrow{display:none!important}
+.map-node{cursor:pointer;gap:3px;white-space:nowrap;}
+.map-node .leaf-title{line-height:1.04}
+.bubble-cta{display:block;font-size:clamp(9px,.86vw,12px);line-height:1.15;
+ font-weight:800;letter-spacing:0;color:#14756c;text-align:center;max-width:95%;
+ border-radius:999px;white-space:nowrap;transition:background .18s ease,color .18s ease,transform .18s ease}
+.bubble-cta--leaf{padding:4px 10px;background:#e8f5f1;border:1px solid #d6e8df}
+.bubble-cta--branch{font-size:clamp(9px,.8vw,11px);padding:3px 8px;opacity:.90}
+.node-leaf:hover .bubble-cta--leaf,.node-leaf:focus-visible .bubble-cta--leaf{background:#14756c;color:#fff;transform:translateY(-1px)}
+.node-branch:hover .bubble-cta--branch,.node-branch:focus-visible .bubble-cta--branch{color:#075b50;text-decoration:underline}
+.node-paper-one,.node-paper-two{font-size:clamp(16px,1.3vw,21px)}
+.node-paper-one .bubble-cta,.node-paper-two .bubble-cta{font-size:clamp(9px,.75vw,11px);padding:2px 8px}
+.node-article .bubble-cta,.node-vr .bubble-cta{padding:2px 8px}
+.node-education .bubble-cta{font-size:clamp(9px,.75vw,11px)}
+.node-super .leaf-title{font-size:clamp(18px,1.75vw,28px)}
+.node-new .bubble-cta{font-size:clamp(9px,.8vw,11px)}
+@media(max-width:740px){
+ .node-paper-one,.node-paper-two{font-size:16px}
+ .bubble-cta{font-size:10px}
+ .node-super .leaf-title{font-size:20px}
+ .node-education .bubble-cta{font-size:10px}
+}
+</style><style>
+/* Plankit app listing CTA */
+.node-plankit .bubble-cta{font-size:clamp(9px,.8vw,11px);padding:3px 8px}
+</style>
+<style id="profile-copy-refinements">
+/* Two-line portfolio category fits inside the original bubble on every screen. */
+.node-education { font-size:clamp(17px,1.6vw,25px); }
+.node-math { font-size:clamp(19px,1.9vw,28px); }
+@media (max-width:740px) { .node-education { font-size:19px; } .node-math { font-size:21px; } }
+</style>
+<style id="publication-details-refinement">
+/* Four updated citations: published year or accepted status appears in each publication bubble. */
+.publication-year{display:block;color:#53756d;font-size:clamp(10px,.72vw,12px);font-weight:800;line-height:1.04;letter-spacing:.03em}
+.node-article .publication-year,.node-article-two .publication-year{font-size:clamp(9px,.68vw,11px)}
+.node-article .bubble-cta,.node-article-two .bubble-cta{padding:2px 8px}
+.node-paper-one,.node-paper-two{font-size:clamp(15px,1.26vw,20px);gap:2px}
+.node-paper-one .bubble-cta,.node-paper-two .bubble-cta .bubble-cta{font-size:clamp(9px,.68vw,11px);padding:2px 8px}
+
+.bubble-tooltip{width:min(380px,34%)}
+.bubble-tooltip p{font-size:13px;line-height:1.57}
+@media (max-width:740px){
+ .node-paper-one,.node-paper-two{font-size:16px;height:12.5%;padding:4px 6px;gap:1px}
+ .node-paper-one .bubble-cta,.node-paper-two .bubble-cta .bubble-cta{font-size:10px}
+ .publication-year{font-size:11px}
+}
+</style><style id="intro-2026-update">
+/* Concise, accessible welcome section, preserving the original CV map below. */
+.intro{max-width:1210px;margin:0 auto;padding:54px 28px 45px}
+.intro h1{font-size:clamp(39px,6.4vw,85px);line-height:1.04;font-weight:850;letter-spacing:-.068em;margin:0 auto 29px;text-wrap:balance;color:#172431}
+.intro-copy{max-width:900px;margin:0 auto;text-align:left;border:1px solid #e1ebe7;background:linear-gradient(130deg,rgba(255,255,255,.97),rgba(240,249,245,.87));border-radius:21px;padding:27px 33px 25px;box-shadow:0 10px 28px rgba(26,56,48,.045)}
+.intro .intro-copy p{font-size:clamp(14px,1.08vw,16px);line-height:1.73;max-width:none;color:#40535d;margin:0 0 15px;letter-spacing:0;font-weight:400}
+.intro .intro-copy p.intro-lead{font-size:clamp(15px,1.18vw,17px);color:#293d47}
+.intro-copy strong{font-weight:750;color:#172431}
+.intro-contact{display:flex;flex-wrap:wrap;gap:12px 25px;align-items:center;justify-content:space-between;border-top:1px solid #dfeae5;padding-top:17px;margin-top:8px;color:#425962;font-size:13px;line-height:1.6}
+.intro-email{display:inline-flex;color:#0b7065;background:#e8f5f1;border:1px solid #b7dacf;border-radius:999px;padding:10px 15px;font-size:12px;font-weight:800;text-decoration:none;overflow-wrap:anywhere;transition:background .2s ease,border-color .2s ease}
+.intro-email:hover,.intro-email:focus-visible{background:#d7eee5;border-color:#14756c}
+@media (max-width:740px){
+ .intro{padding:38px 18px 30px}
+ .intro h1{font-size:clamp(35px,8.5vw,57px);line-height:1.07;letter-spacing:-.055em;margin-bottom:23px}
+ .intro-copy{padding:22px 21px 20px;border-radius:17px}
+ .intro .intro-copy p,.intro .intro-copy p.intro-lead{font-size:14px;line-height:1.7}
+ .intro-contact{align-items:flex-start;flex-direction:column;gap:13px}
+ .intro-email{font-size:11px}
+}
+</style>
+
+<style id="introduction-heading-font-14px">
+/* Readable 14px regular-weight introduction; heading remains bold. */
+.intro-copy { max-width:1100px; }
+.intro-copy strong, .intro-contact strong {font-weight:400;color:inherit;}
+.intro .intro-copy p,
+.intro .intro-copy p.intro-lead {
+  font-family:Inter,"Avenir Next","Segoe UI",Arial,sans-serif;
+  font-size:14px;
+  font-weight:400;
+  color:#172431;
+  line-height:1.65;
+  letter-spacing:0;
+  max-width:none;
+}
+.intro-contact > span {
+  font-family:Inter,"Avenir Next","Segoe UI",Arial,sans-serif;
+  font-size:14px;
+  font-weight:400;
+  color:#172431;
+  line-height:1.65;
+  letter-spacing:0;
+}
+@media (max-width:740px) {
+  .intro-copy { padding:24px 20px; }
+  .intro .intro-copy p,
+  .intro .intro-copy p.intro-lead,
+  .intro-contact > span { font-size:14px; }
+}
+<style id="intro-inline-layout">
+.intro{padding-top:27px;padding-bottom:30px}
+@media (max-width:740px){.intro{padding-top:20px;padding-bottom:24px}}
+</style>
+</style>
+</head>
+<body>
+<a class="skip-link" href="#main">Skip to main content</a>
+<div class="page-shell">
+<main id="main">
+<section aria-label="About Zahid Shekh" class="intro" id="top">
+<div class="intro-copy">
+  <p class="intro-lead">Hi, I am Zahid Shekh. I'm a doctoral researcher at the Department of Industrial Engineering and Management at LUT University, Finland, exploring how virtual reality can make financial literacy more accessible and engaging for neurodivergent individuals.</p>
+  <p>I'm interested in learning experience design, gamification, and immersive technologies. I am always open to exciting projects, collaborations, and new opportunities in the startup ecosystem.</p>
+  <p>Feel free to explore my website to discover my research papers, articles, projects, and apps.</p>
+  <div class="intro-contact">
+    <span>Have an interesting idea or want to collaborate? <strong>Feel free to reach out!</strong></span>
+    <a class="intro-email" href="mailto:shekhmohammedzahid@gmail.com" aria-label="Email Zahid Shekh">Email: shekhmohammedzahid@gmail.com</a>
+  </div>
+</div>
+</section>
+<section aria-label="Zahid Shekh interactive CV mind map" class="map-section" id="map">
+<!--Updated CV diagram: all bubble links start at an oval centre and are covered by the oval itself.-->
+<div aria-label="Scrollable CV mind map: swipe horizontally to see every bubble" class="map-viewport" tabindex="0"><div aria-label="Interactive CV mind map" class="desktop-map" role="group">
+<svg aria-hidden="true" class="connectors" preserveaspectratio="none" viewbox="0 0 1600 900"><line class="connector connector--game" x1="820" x2="820" y1="455" y2="205"></line><line class="connector connector--game" x1="820" x2="1170" y1="205" y2="135"></line><line class="connector connector--game connector--new" x1="820" x2="430" y1="205" y2="92"></line><line class="connector connector--tech" x1="820" x2="428" y1="455" y2="461"></line><line class="connector connector--tech" x1="428" x2="255" y1="461" y2="312"></line><line class="connector connector--tech connector--new" x1="428" x2="132" y1="461" y2="612"></line><line class="connector connector--education" x1="820" x2="1305" y1="455" y2="457"></line><line class="connector connector--education" x1="1305" x2="1215" y1="457" y2="296"></line><line class="connector connector--education connector--new" x1="1305" x2="1463" y1="457" y2="240"></line><line class="connector connector--math" x1="820" x2="820" y1="455" y2="657"></line><line class="connector connector--math" x1="820" x2="532" y1="657" y2="792"></line><line class="connector connector--math" x1="820" x2="1108" y1="657" y2="792"></line></svg>
+<button aria-label="Zahid: show overview" class="map-node node-center" data-bubble-description="Mathematics and education researcher, with work spanning number theory, learning design and virtual reality." data-bubble-title="Zahid Shekh" data-domain-trigger="overview" style="--x:51.2500%;--y:50.5556%;--w:13.7500%;--h:12.7778%;" type="button">
+<span aria-hidden="true" class="center-halo"></span>
+<span>Zahid<span class="center-period">.</span></span>
+</button>
+<button aria-label="Games and Apps branch" class="map-node node-branch node-game" data-bubble-description="I have developed a mathematics learning game and a productivity app." data-bubble-title="Games/Apps" data-domain-trigger="game" style="--x:51.2500%;--y:22.7778%;--w:16.5000%;--h:9.7778%;" type="button"><span>Games/Apps</span></button>
+<button aria-label="Technology branch" class="map-node node-branch node-tech" data-bubble-description="I work with virtual reality and explore practical applications of AI, particularly in education and learning products." data-bubble-title="Technology" data-domain-trigger="tech" style="--x:26.7500%;--y:51.2222%;--w:16.2500%;--h:10.4444%;" type="button"><span>Technology</span></button>
+<button aria-label="Educational Product Design branch" class="map-node node-branch node-education" data-bubble-description="I have five years of experience working with EdTech startups, focusing on mathematics education, curriculum development, and designing innovative learning experiences." data-bubble-title="Educational Product Design" data-domain-trigger="education" style="--x:81.5625%;--y:50.7778%;--w:20.9375%;--h:12.2222%;" type="button"><span>Educational<br/>Product Design</span></button>
+<button aria-label="Mathematics branch" class="map-node node-branch node-math" data-bubble-description="My academic background is in Mathematics and Computer Science. I completed both my B.Sc. and M.Sc. in Mathematics with Computer Science." data-bubble-title="Mathematics" data-domain-trigger="math" style="--x:51.2500%;--y:73.0000%;--w:17.5000%;--h:9.4444%;" type="button"><span>Mathematics</span></button>
+<button aria-label="Super Math Learner — coming soon to Google Play" class="map-node node-leaf node-super node-leaf--game" data-bubble-description="A maths practice game coming soon to the Google Play Store." data-bubble-title="Super Math Learner" style="--x:73.1250%;--y:15.0000%;--w:18.4375%;--h:17.7778%;" type="button">
+<span class="leaf-title">Super Math<br/>Learner</span>
+<span aria-hidden="true" class="bubble-cta bubble-cta--leaf">Coming soon</span></button>
+<a aria-label="Open VR project in a new tab" class="map-node node-leaf node-vr node-leaf--tech" data-bubble-description="Doctoral research at LUT University's SIA Lab, focused on education, neurodiversity and virtual reality." data-bubble-title="VR" href="https://www.sia-lab.com/6fe8aefab5274b519ec421e5e25dd579?v=b567864f8f2f4ef5bb5f62388295f2bc" rel="noopener noreferrer" style="--x:15.9375%;--y:34.6667%;--w:9.3750%;--h:8.3333%;" target="_blank">
+<span class="leaf-title">VR</span>
+<span aria-hidden="true" class="bubble-cta bubble-cta--leaf">Click to view</span></a>
+<a aria-label="Read 2025 journal article, Crafting Questions for Diverse Learning Goals" class="map-node node-leaf node-article node-leaf--education" data-bubble-description="2025 · Crafting Questions for Diverse Learning Goals. At Right Angles magazine (Azim Premji University), Issue 21, pp. 21–25. Explores how purposeful mathematics questions support diverse learning goals." data-bubble-title="Article 1 · 2025" href="https://publications.azimpremjiuniversity.edu.in/6026/1/08%20CL-CRAFTING%20QUESTIONS.pdf" rel="noopener noreferrer" style="--x:75.9375%;--y:32.8889%;--w:14.5000%;--h:8.6667%;" target="_blank">
+<span class="leaf-title">Article 1</span>
+<span class="publication-year">2025</span><span aria-hidden="true" class="bubble-cta bubble-cta--leaf">Click to view</span></a>
+<a aria-label="Read 2016 research paper, Balancing Sequence Contains No Prime Number" class="map-node node-leaf node-paper-one node-leaf--math" data-bubble-description="2016 · Balancing Sequence Contains No Prime Number. Notes on Number Theory and Discrete Mathematics, 22(4), pp. 25–28. Investigates prime numbers in the balancing sequence." data-bubble-title="Research Paper 1 · 2016" href="https://www.nntdm.net/papers/nntdm-22/NNTDM-22-4-25-28.pdf" rel="noopener noreferrer" style="--x:33.2500%;--y:88.0000%;--w:14.5000%;--h:9.7778%;" target="_blank">
+<span class="leaf-title">Research<br/>paper 1</span>
+<span class="publication-year">2016</span><span aria-hidden="true" class="bubble-cta bubble-cta--leaf">Click to view</span></a>
+<a aria-label="Read 2017 research paper, Some New Properties of Lucas-balancing and Lucas-cobalancing Number" class="map-node node-leaf node-paper-two node-leaf--math" data-bubble-description="2017 · Some New Properties of Lucas-balancing and Lucas-cobalancing Number. MATEMATIKA, 33(2), pp. 207–214. Investigates properties of related balancing-number sequences." data-bubble-title="Research Paper 2 · 2017" href="https://matematika.utm.my/index.php/matematika/article/download/814/733/1567" rel="noopener noreferrer" style="--x:69.2500%;--y:88.0000%;--w:14.5000%;--h:9.7778%;" target="_blank">
+<span class="leaf-title">Research<br/>paper 2</span>
+<span class="publication-year">2017</span><span aria-hidden="true" class="bubble-cta bubble-cta--leaf">Click to view</span></a>
+<a aria-label="Open Plankit on Google Play in a new tab" class="map-node node-leaf node-new node-leaf--game node-plankit" data-bubble-description="Plankit is a minimally designed task management Android app that runs locally on the device." data-bubble-title="Plankit" href="https://play.google.com/store/apps/details?id=com.shekhnshakelabs.plankit&amp;hl=en_IN" rel="noopener noreferrer" style="--x:26.8750%;--y:10.2222%;--w:16.8750%;--h:12.4444%;" target="_blank"><span class="leaf-title">Plankit</span><span aria-hidden="true" class="bubble-cta bubble-cta--leaf">View on Google Play</span></a><button aria-label="AI: show details" class="map-node node-leaf node-new node-leaf--tech node-ai" data-bubble-description="I explore use cases of AI in education, including maths tutoring, personalised learning, and learning products." data-bubble-title="AI" style="--x:8.2500%;--y:68.0000%;--w:15.3125%;--h:12.4444%;" type="button"><span class="leaf-title">AI</span></button><a aria-label="Read accepted article, Designing diagnostic questions that reveal mathematical thinking" class="map-node node-leaf node-new node-leaf--education node-article-two" data-bubble-description="Accepted · Designing diagnostic questions that reveal mathematical thinking. Mathematics Teaching, Association of Teachers of Mathematics (ATM), UK. Explores how diagnostic multiple-choice questions reveal possible misconceptions and guide teaching." data-bubble-title="Article 2 · Accepted" href="https://drive.google.com/file/d/173MaGYQwvEHx-u9TDXczrfV1ijXZ83Ob/view?usp=drive_link" rel="noopener noreferrer" style="--x:91.4375%;--y:26.6667%;--w:15.6250%;--h:12.4444%;" target="_blank"><span class="leaf-title">Article 2</span><span class="publication-year">Accepted</span><span aria-hidden="true" class="bubble-cta bubble-cta--leaf">Click to read</span></a><div aria-live="polite" class="bubble-tooltip" hidden="" id="bubble-tooltip" role="status">
+<strong class="bubble-tooltip-title" id="bubble-tooltip-title"></strong>
+<p id="bubble-tooltip-description"></p>
+</div>
+</div></div>
+</section>
+</main>
+</div>
+<script>
+'use strict';
+
+// Highlight the chosen branch without preventing the resource links from working.
+const desktopMap = document.querySelector('.desktop-map');
+const domainTriggers = document.querySelectorAll('[data-domain-trigger]');
+let activeDomain = 'overview';
+
+function selectDomain(domain) {
+  activeDomain = domain;
+  domainTriggers.forEach(button => {
+    const selected = domain !== 'overview' && button.dataset.domainTrigger === domain;
+    if (button.closest('.desktop-map')) {
+      button.classList.toggle('is-active', selected);
+      button.classList.toggle('is-muted', domain !== 'overview' && !selected && button.dataset.domainTrigger !== 'overview');
+    }
+    button.setAttribute('aria-pressed', String(button.dataset.domainTrigger === domain));
+  });
+  document.querySelectorAll('.connector').forEach(path => {
+    const matched = domain !== 'overview' && path.classList.contains('connector--' + domain);
+    path.classList.toggle('is-lit', matched);
+    path.classList.toggle('is-muted', domain !== 'overview' && !matched);
+  });
+  document.querySelectorAll('.node-leaf').forEach(node => {
+    const matched = node.classList.contains('node-leaf--' + domain);
+    node.classList.toggle('is-active', domain !== 'overview' && matched);
+    node.classList.toggle('is-muted', domain !== 'overview' && !matched);
+  });
+}
+
+domainTriggers.forEach(button => button.addEventListener('click', () => {
+  selectDomain(button.dataset.domainTrigger);
+}));
+selectDomain('overview');
+
+// Contextual descriptions for every bubble: hover, focus, or tap/click.
+const bubbleTooltip = document.getElementById('bubble-tooltip');
+const bubbleTooltipTitle = document.getElementById('bubble-tooltip-title');
+const bubbleTooltipDescription = document.getElementById('bubble-tooltip-description');
+const bubbleNodes = [...desktopMap.querySelectorAll('[data-bubble-description]')];
+let pinnedBubble = null;
+function showBubbleDescription(node) {
+  bubbleTooltipTitle.textContent = node.dataset.bubbleTitle;
+  bubbleTooltipDescription.textContent = node.dataset.bubbleDescription;
+  bubbleTooltip.hidden = false;
+  const mapRect = desktopMap.getBoundingClientRect();
+  const nodeRect = node.getBoundingClientRect();
+  const gap = 12;
+  const tipWidth = bubbleTooltip.offsetWidth;
+  const tipHeight = bubbleTooltip.offsetHeight;
+  let left = nodeRect.left - mapRect.left + nodeRect.width / 2 - tipWidth / 2;
+  let top = nodeRect.bottom - mapRect.top + gap;
+  if (top + tipHeight > mapRect.height - 12) top = nodeRect.top - mapRect.top - tipHeight - gap;
+  bubbleTooltip.style.left = Math.max(12, Math.min(left, mapRect.width - tipWidth - 12)) + 'px';
+  bubbleTooltip.style.top = Math.max(12, Math.min(top, mapRect.height - tipHeight - 12)) + 'px';
+}
+function hideBubbleDescription() {
+  if (!pinnedBubble) bubbleTooltip.hidden = true;
+}
+bubbleNodes.forEach(node => {
+  node.addEventListener('mouseenter', () => showBubbleDescription(node));
+  node.addEventListener('mouseleave', hideBubbleDescription);
+  node.addEventListener('focus', () => showBubbleDescription(node));
+  node.addEventListener('blur', hideBubbleDescription);
+  // Click stays functional: category buttons still highlight and publication/app links still open.
+  node.addEventListener('click', () => {
+    pinnedBubble = node;
+    showBubbleDescription(node);
+  });
+});
+desktopMap.addEventListener('click', event => {
+  if (!event.target.closest('[data-bubble-description]')) {
+    pinnedBubble = null;
+    bubbleTooltip.hidden = true;
+  }
+});
+desktopMap.addEventListener('mouseleave', () => {
+  pinnedBubble = null;
+  bubbleTooltip.hidden = true;
+});
+document.addEventListener('keydown', event => {
+  if (event.key === 'Escape') {
+    pinnedBubble = null;
+    bubbleTooltip.hidden = true;
+  }
+});
+
+
+// On narrow displays, show the centre of the SAME radial map first.
+// Visitors may swipe horizontally to see the rest without losing the diagram.
+function centreMobileMap() {
+  const scroller = document.querySelector('.map-viewport');
+  if (!scroller || window.matchMedia('(min-width: 1200px)').matches) return;
+  const stage = scroller.querySelector('.desktop-map');
+  if (stage.scrollWidth > scroller.clientWidth) {
+    scroller.scrollLeft = Math.round(stage.scrollWidth * (820 / 1600) - scroller.clientWidth / 2);
+  }
+}
+window.addEventListener('load', centreMobileMap, {once:true});
+</script>
+</body>
+</html>
